@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kompetenzorientierte Lernziele zu Säugetieren">
+  <meta name="theme-color" content="#123a37">
+  <title>Lernziele – Säugetiere</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17302d;
+      --muted: #60716e;
+      --paper: #fbfcf9;
+      --surface: #ffffff;
+      --line: #dce5df;
+      --brand: #123a37;
+      --brand-soft: #e2f1ea;
+      --accent: #d27b46;
+      --accent-soft: #fff0e6;
+      --shadow: 0 18px 60px rgba(23, 48, 45, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 92% 2%, rgba(210, 123, 70, 0.12), transparent 28rem),
+        linear-gradient(180deg, #f3f8f4 0, var(--paper) 24rem);
+      color: var(--ink);
+      font-family: Inter, "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    button, input { font: inherit; }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(210, 123, 70, 0.45);
+      outline-offset: 3px;
+    }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 64px);
+      border-radius: 30px;
+      background: var(--brand);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -78px;
+      bottom: -96px;
+      border: 42px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #b8dace;
+      font-size: 0.82rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+      font-size: clamp(2.35rem, 7vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 24px 0 0;
+      color: #d7e9e2;
+      font-size: clamp(1rem, 2.4vw, 1.18rem);
+    }
+
+    .toolbar {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap::before {
+      content: "⌕";
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      translate: 0 -52%;
+      color: var(--muted);
+      font-size: 1.45rem;
+      pointer-events: none;
+    }
+
+    #search {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 18px 0 48px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .print-button {
+      min-height: 52px;
+      padding: 0 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .print-button:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 28px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .progress-card, .nav-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 34px rgba(23, 48, 45, 0.05);
+      backdrop-filter: blur(10px);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .progress-top strong { font-size: 0.95rem; }
+
+    #progress-label {
+      color: var(--brand);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 9px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e5ece8;
+    }
+
+    #progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), #34846e);
+      transition: width 220ms ease;
+    }
+
+    .progress-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .nav-title {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .nav-list a:hover { background: var(--brand-soft); }
+
+    .content {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .chapter-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 0 0;
+      color: var(--brand);
+    }
+
+    .chapter-divider:first-child { margin-top: 0; }
+
+    .chapter-divider span {
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .chapter-divider::after {
+      content: "";
+      width: 100%;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .objective-card {
+      scroll-margin-top: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 12px 38px rgba(23, 48, 45, 0.055);
+    }
+
+    .card-head {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid #edf1ee;
+    }
+
+    .section-number {
+      display: grid;
+      place-items: center;
+      min-width: 50px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: #9a4d22;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+      font-size: clamp(1.18rem, 2.8vw, 1.55rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .goal-count {
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .goals {
+      margin: 0;
+      padding: 5px 24px 12px;
+      list-style: none;
+    }
+
+    .goal {
+      border-bottom: 1px solid #edf1ee;
+    }
+
+    .goal:last-child { border-bottom: 0; }
+
+    .goal label {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      cursor: pointer;
+    }
+
+    .goal input {
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      border: 2px solid #9db0aa;
+      border-radius: 7px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .goal input:checked {
+      border-color: var(--brand);
+      background: var(--brand);
+      box-shadow: inset 0 0 0 4px var(--brand);
+    }
+
+    .goal input:checked::after {
+      content: "✓";
+      display: block;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      line-height: 17px;
+      text-align: center;
+    }
+
+    .goal-text { transition: color 160ms ease; }
+
+    .goal-note {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .goal input:checked + .goal-text {
+      color: #778682;
+      text-decoration: line-through;
+      text-decoration-color: #aab8b4;
+    }
+
+    mark {
+      padding: 0 0.12em;
+      border-radius: 3px;
+      background: #ffe1a8;
+      color: inherit;
+    }
+
+    .empty-state {
+      display: none;
+      padding: 42px 24px;
+      border: 1px dashed #bac8c2;
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .open-note {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-left: 4px solid var(--accent);
+      border-radius: 4px 14px 14px 4px;
+      background: var(--accent-soft);
+      color: #704025;
+    }
+
+    .open-note strong { display: block; margin-bottom: 3px; }
+
+    .readiness-card {
+      padding: 20px;
+      border: 1px solid #bcd7cc;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #f7fcf9, #e4f2ec);
+      box-shadow: 0 10px 34px rgba(23, 48, 45, 0.06);
+    }
+
+    .readiness-score {
+      color: var(--brand);
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .readiness-state {
+      margin-top: 5px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .readiness-detail {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .skill-meter { margin-top: 14px; }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .mini-track {
+      height: 6px;
+      margin-top: 4px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(18, 58, 55, 0.11);
+    }
+
+    .mini-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--brand);
+      transition: width 220ms ease;
+    }
+
+    .self-check {
+      scroll-margin-top: 20px;
+      margin-top: 34px;
+      padding-top: 8px;
+    }
+
+    .self-check-head {
+      padding: clamp(24px, 5vw, 38px);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #173f3b, #245c53);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .self-check-head .eyebrow { margin-bottom: 9px; }
+
+    .self-check-head h2 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: #fff;
+    }
+
+    .self-check-head p {
+      max-width: 700px;
+      margin: 12px 0 0;
+      color: #d6e8e1;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .quiz-chapter {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: 0 10px 32px rgba(23, 48, 45, 0.05);
+    }
+
+    .quiz-body {
+      display: grid;
+      gap: 18px;
+      padding: 4px 20px 22px;
+    }
+
+    .quiz-question {
+      padding-top: 18px;
+      border-bottom: 1px solid #edf1ee;
+    }
+
+    .quiz-question:last-child { border-bottom: 0; }
+
+    .question-type {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .question-type.application {
+      background: var(--accent-soft);
+      color: #93471f;
+    }
+
+    .quiz-question fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .quiz-question legend {
+      width: 100%;
+      margin-bottom: 12px;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+
+    .answers { display: grid; gap: 8px; }
+
+    .answer-option {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fbfcfb;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .answer-option:hover {
+      border-color: #9fb8ae;
+      background: #f5faf7;
+    }
+
+    .answer-option input { margin: 4px 0 0; accent-color: var(--brand); }
+
+    .feedback {
+      display: none;
+      margin: 12px 0 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: #e7f5ed;
+      color: #18583d;
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: #fff0e6;
+      color: #7b3d1d;
+    }
+
+    .feedback strong { display: block; margin-bottom: 2px; }
+
+    .footer{
+      margin-top:32px;
+      text-align:center;
+      font-size:11px;
+      color:rgba(0,0,0,0.3);
+    }
+
+    .footer a{
+      color:rgba(0,0,0,0.3);
+      text-decoration:none;
+    }
+
+    .footer a:hover{
+      text-decoration:underline;
+    }
+
+    @media (max-width: 820px) {
+      .page-shell { width: min(100% - 20px, 720px); padding-top: 10px; }
+      .hero { border-radius: 22px; padding: 30px 22px; }
+      .toolbar { grid-template-columns: 1fr; }
+      .print-button { display: none; }
+      .workspace { grid-template-columns: 1fr; gap: 18px; }
+      .sidebar { position: static; }
+      .nav-card { display: none; }
+      .progress-card { padding: 16px 18px; }
+      .card-head { grid-template-columns: auto 1fr; padding: 18px; }
+      .goal-count { grid-column: 2; }
+      .goals { padding-inline: 18px; }
+      .quiz-body { padding-inline: 16px; }
+    }
+
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .page-shell { width: 100%; padding: 0; }
+      .hero { padding: 0 0 18px; border-radius: 0; background: #fff; color: #111; box-shadow: none; }
+      .hero::after, .toolbar, .sidebar, .goal input, .footer, .self-check { display: none; }
+      .eyebrow, .lead { color: #333; }
+      h1 { font-size: 30pt; }
+      .workspace { display: block; margin-top: 10px; }
+      .content { gap: 10px; }
+      .objective-card { break-inside: avoid; box-shadow: none; border-radius: 8px; }
+      .card-head { padding: 12px 14px 10px; }
+      .goals { padding: 0 14px 4px; }
+      .goal label { grid-template-columns: 1fr; padding: 9px 0; }
+      .chapter-divider { margin-top: 16px; }
+      .open-note { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Lernziele · Samuel Tobler · Kantonsschule Uster</p>
+      <h1>Wirbeltiere: Säugetiere</h1>
+      <p class="lead">Die Lernziele sollen ohne Hilfsmittel erreicht werden können. Aufgaben können auch unbekannte Beispiele, Abbildungen, Daten und Materialien enthalten.</p>
+      <div class="toolbar" role="search">
+        <div class="search-wrap">
+          <label for="search" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Lernziele durchsuchen</label>
+          <input id="search" type="search" placeholder="Lernziele durchsuchen …" autocomplete="off">
+        </div>
+        <button class="print-button" type="button" id="print-button">Druckansicht</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Lernstand und Navigation">
+        <section class="progress-card" aria-labelledby="progress-title">
+          <div class="progress-top">
+            <strong id="progress-title">Dein Lernstand</strong>
+            <span id="progress-label">0 von 20</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div id="progress-bar"></div></div>
+          <p class="progress-note">Deine Auswahl bleibt auf diesem Gerät gespeichert.</p>
+        </section>
+
+        <section class="readiness-card" aria-labelledby="readiness-title">
+          <div class="progress-top">
+            <strong id="readiness-title">Prüfungsvorbereitung</strong>
+            <span class="readiness-score" id="readiness-score">–</span>
+          </div>
+          <div class="readiness-state" id="readiness-state">Selbstcheck noch nicht gestartet</div>
+          <p class="readiness-detail" id="readiness-detail">Beantworte Verständnis- und Anwendungsfragen für eine Einschätzung.</p>
+          <div class="skill-meter">
+            <div class="skill-row"><span>Verständnis</span><span id="understanding-value">0 %</span></div>
+            <div class="mini-track"><div class="mini-bar" id="understanding-bar"></div></div>
+            <div class="skill-row"><span>Anwendung</span><span id="application-value">0 %</span></div>
+            <div class="mini-track"><div class="mini-bar" id="application-bar"></div></div>
+          </div>
+        </section>
+
+        <nav class="nav-card" aria-label="Kapitelübersicht">
+          <p class="nav-title">Übersicht</p>
+          <ul class="nav-list">
+            <li><a href="#section-31">3.1 Einführung</a></li>
+            <li><a href="#section-32">3.2 Einheimische Arten</a></li>
+            <li><a href="#section-33">3.3 Säugetiergebisse</a></li>
+            <li><a href="#section-34">3.4 Hausrind</a></li>
+            <li><a href="#section-35">3.5 Säugetierskelett</a></li>
+            <li><a href="#section-36">3.6 Hörner und Geweihe</a></li>
+            <li><a href="#section-41">4.1 Fell und Wärmeisolation</a></li>
+            <li><a href="#section-42">4.2 Überlebensstrategien</a></li>
+            <li><a href="#section-43">4.3 Murmeltier</a></li>
+            <li><a href="#section-51">5.1 Biber</a></li>
+            <li><a href="#section-52">5.2 Fledermaus</a></li>
+            <li><a href="#section-53">5.3 Igel</a></li>
+            <li><a href="#self-check"><strong>Selbstüberprüfung</strong></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="content" id="content">
+        <div class="chapter-divider"><span>Kapitel 3 · Säugetiere</span></div>
+
+        <section class="objective-card" id="section-31" data-title="Einführung Klasse Säugetiere Evolution Abstammung Selektion">
+          <div class="card-head"><span class="section-number">3.1</span><h2>Einführung in die Klasse der Säugetiere</h2><span class="goal-count">3 Lernziele</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="31-1"><span class="goal-text">Du kannst die drei Untergruppen der Säugetiere anhand der besprochenen Merkmale unterscheiden und ihre Fortpflanzungsweise sowie die Entwicklung ihrer Jungtiere erklären.</span></label></li>
+            <li class="goal"><label><input type="checkbox" data-goal="31-2"><span class="goal-text">Du kannst Ähnlichkeiten und Unterschiede im Körperbau von Wirbeltieren analysieren und aus evolutiver Perspektive erklären.</span></label></li>
+            <li class="goal"><label><input type="checkbox" data-goal="31-3"><span class="goal-text">Du kannst Merkmale der unten aufgelisteten Ordnungen miteinander vergleichen und typische Eigenschaften nennen.<span class="goal-note">Ordnungen: Paarhufer, Insektenfresser, Nagetiere, Hasenartige, Raubtiere und Fledertiere (siehe Artenliste)</span></span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-32" data-title="Zoologie einheimische Säugetierarten Bestimmungsschlüssel Lebensweise">
+          <div class="card-head"><span class="section-number">3.2</span><h2>Zoologie einheimischer Säugetiere</h2><span class="goal-count">1 Lernziel</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="32-1"><span class="goal-text">Du kannst die 18 einheimischen Säugetierarten der passenden Ordnung zuordnen und auf Bildern korrekt identifizieren: Rothirsch, Reh, Gämse, Wildschwein, Igel, Europäischer Maulwurf, Eichhörnchen, Europäischer Biber, Siebenschläfer, Waldmaus, Wanderratte, Feldhase, Steinmarder, Dachs, Hermelin, Rotfuchs, Grosser Abendsegler und Zwergfledermaus.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-33" data-title="Säugetiergebisse Zahntypen Ernährung Evolution">
+          <div class="card-head"><span class="section-number">3.3</span><h2>Säugetiergebisse im Vergleich</h2><span class="goal-count">1 Lernziel</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="33-1"><span class="goal-text">Du kannst Säugetiergebisse anhand ihrer Zahntypen und deren Funktionen vergleichen, daraus begründete Rückschlüsse auf die Ernährungsweise ziehen und Unterschiede als evolutionäre Anpassungen erklären.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-34" data-title="Pflanzenfresser Hausrind Verdauung Wiederkäuer Selektion Milch">
+          <div class="card-head"><span class="section-number">3.4</span><h2>Pflanzenfresser – das Hausrind</h2><span class="goal-count">2 Lernziele</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="34-1"><span class="goal-text">Du kannst die Verdauung pflanzlicher Nahrung am Beispiel des Rinds erklären und dabei das Zusammenwirken von Gebiss, Verdauungsorganen, Wiederkäuen und Mikroorganismen erläutern.</span></label></li>
+            <li class="goal"><label><input type="checkbox" data-goal="34-2"><span class="goal-text">Du kannst erklären, wie im Euter Milch produziert wird und welche biologischen Voraussetzungen dafür notwendig sind.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-35" data-title="Säugetierskelett Extremitäten Fortbewegung Paarhufer Unpaarhufer">
+          <div class="card-head"><span class="section-number">3.5</span><h2>Das Säugetierskelett</h2><span class="goal-count">2 Lernziele</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="35-1"><span class="goal-text">Du kannst Säugetierskelette bezüglich ihres Grundbauplans vergleichen und die besprochenen Knochen einzeichnen.</span></label></li>
+            <li class="goal"><label><input type="checkbox" data-goal="35-2"><span class="goal-text">Du kannst Unterschiede im Bau der Extremitäten mit ihrer Funktion und der Fortbewegungsweise in Verbindung bringen und aus evolutiver Perspektive erklären. Dazu gehören auch Paar- und Unpaarhufer.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-36" data-title="Hörner Geweihe Aufbau Wachstum Funktion Evolution">
+          <div class="card-head"><span class="section-number">3.6</span><h2>Hörner und Geweihe</h2><span class="goal-count">1 Lernziel</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="36-1"><span class="goal-text">Du kannst Hörner und Geweihe anhand ihres Aufbaus, Wachstums und ihrer Funktion unterscheiden sowie Vor- und Nachteile ihrer jeweiligen Ausprägung ableiten.</span></label></li>
+          </ul>
+        </section>
+
+        <div class="chapter-divider"><span>Kapitel 4 · Säugetiere im Winter</span></div>
+
+        <section class="objective-card" id="section-41" data-title="Fell Wärmeisolation Winterfell Sommerfell Haarstruktur Experiment Evolution">
+          <div class="card-head"><span class="section-number">4.1</span><h2>Das Fell als Wärmeisolation im Winter</h2><span class="goal-count">2 Lernziele</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="41-1"><span class="goal-text">Du kannst erklären, wie der Aufbau des Fells zur Wärmeisolation beiträgt.</span></label></li>
+            <li class="goal"><label><input type="checkbox" data-goal="41-2"><span class="goal-text">Du kannst unterschiedliche Fell- und Haarformen als Anpassungen an Lebensraum, Jahreszeit und Funktion erklären sowie begründete Vermutungen über die Funktion abgewandelter Haare aufstellen.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-42" data-title="Überlebensstrategien Winter Winteraktivität Winterruhe Winterschlaf Energie Evolution">
+          <div class="card-head"><span class="section-number">4.2</span><h2>Überlebensstrategien im Winter</h2><span class="goal-count">1 Lernziel</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="42-1"><span class="goal-text">Du kannst die besprochenen Überwinterungsstrategien vergleichen und erklären, wie körperliche Veränderungen und Verhaltensweisen den Energiebedarf der Tiere beeinflussen.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-43" data-title="Murmeltier Winterquartier Winterschlaf Körpergewicht Diagramm Klimawandel">
+          <div class="card-head"><span class="section-number">4.3</span><h2>Das Winterquartier des Murmeltiers</h2><span class="goal-count">2 Lernziele</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="43-1"><span class="goal-text">Du kannst einfache biologische Diagramme lesen, dargestellte Veränderungen beschreiben und daraus begründete Schlussfolgerungen ableiten.</span></label></li>
+            <li class="goal"><label><input type="checkbox" data-goal="43-2"><span class="goal-text">Du kannst das Verhalten und die körperlichen Veränderungen des Murmeltiers im Jahresverlauf erklären und mögliche Folgen veränderter Umweltbedingungen ableiten.</span></label></li>
+          </ul>
+        </section>
+
+        <div class="chapter-divider"><span>Kapitel 5 · Säugetiere in der Vorstadt</span></div>
+
+        <section class="objective-card" id="section-51" data-title="Biber Körperbau Wasser Land Dammbau Evolution Lebensraum">
+          <div class="card-head"><span class="section-number">5.1</span><h2>Der Biber und das Leben am Wasser</h2><span class="goal-count">2 Lernziele</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="51-1"><span class="goal-text">Du kannst anhand des Körperbaus erklären, wie der Biber an das Leben im Wasser und an Land angepasst ist.</span></label></li>
+            <li class="goal"><label><input type="checkbox" data-goal="51-2"><span class="goal-text">Du kannst den Dammbau aus evolutiver Perspektive erklären und eine begründete Vermutung über dessen Einfluss auf den unmittelbaren Lebensraum aufstellen.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-52" data-title="Fledermaus Echoortung Orientierung Jagd Ökologie Gefährdung">
+          <div class="card-head"><span class="section-number">5.2</span><h2>Die Fledermaus</h2><span class="goal-count">2 Lernziele</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="52-1"><span class="goal-text">Du kannst das Prinzip der Echoortung auf konkrete Situationen anwenden und damit erklären, wie Fledermäuse sich orientieren, Entfernungen wahrnehmen und Beute finden.</span></label></li>
+            <li class="goal"><label><input type="checkbox" data-goal="52-2"><span class="goal-text">Du kannst ökologische Abhängigkeiten der Fledermäuse analysieren und daraus mögliche Auswirkungen menschlicher Eingriffe auf ihre Bestände ableiten.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="objective-card" id="section-53" data-title="Igel Gebiss Fell Stacheln Verhalten Gefahren Siedlungsraum Schutzmassnahmen">
+          <div class="card-head"><span class="section-number">5.3</span><h2>Der Igel im Siedlungsraum</h2><span class="goal-count">1 Lernziel</span></div>
+          <ul class="goals">
+            <li class="goal"><label><input type="checkbox" data-goal="53-1"><span class="goal-text">Du kannst erklären, wie Gebiss, Fell, Stacheln und Verhalten an die Lebensweise des Igels angepasst sind, und daraus Gefahren im Siedlungsraum sowie wirksame Schutzmassnahmen ableiten.</span></label></li>
+          </ul>
+        </section>
+
+        <section class="self-check" id="self-check" aria-labelledby="self-check-title">
+          <header class="self-check-head">
+            <p class="eyebrow">Selbstüberprüfung</p>
+            <h2 id="self-check-title">Verstehen und anwenden</h2>
+            <p>Wähle jeweils die richtige Antwort aus. Der Selbstcheck dient als selbstständige Orientierungshilfe zum eigenen Lernfortschritt und prüft zentrale Zusammenhänge sowie deren Anwendung auf neue Situationen. Die Artenkenntnis aus 3.2 wird separat mit Bildern geübt und deshalb hier nicht durch Textfragen ersetzt.</p>
+          </header>
+          <div class="quiz-list" id="quiz-list"></div>
+        </section>
+
+        <div class="empty-state" id="empty-state">Zu diesem Suchbegriff wurden keine Lernziele gefunden.</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      by <a href="https://samueltobler.github.io/gymi-tools" target="_blank">Gymi-Tools</a>
+    </div>
+  </main>
+
+  <script>
+    const storageKey = "lernziele-saeugetiere-v1";
+    const checkboxes = [...document.querySelectorAll("[data-goal]")];
+    const cards = [...document.querySelectorAll(".objective-card")];
+    const search = document.querySelector("#search");
+    const progressBar = document.querySelector("#progress-bar");
+    const progressLabel = document.querySelector("#progress-label");
+    const emptyState = document.querySelector("#empty-state");
+    const quizStorageKey = "lernziele-saeugetiere-quiz-v1";
+    const quizList = document.querySelector("#quiz-list");
+    const quizData = [
+      {
+        id: "all",
+        number: "Check",
+        title: "Selbstcheck",
+        questions: [
+          {
+            id: "q1",
+            type: "understanding",
+            prompt: "Tier A legt Eier. Tier B bringt wenig entwickelte Jungtiere zur Welt, die in einem Beutel weiterwachsen. Bei Tier C entwickelt sich das Jungtier längere Zeit in der Gebärmutter und wird über eine Plazenta versorgt. Welche Zuordnung ist richtig?",
+            options: ["A: Kloakentier, B: Beuteltier, C: Plazentatier", "A: Beuteltier, B: Kloakentier, C: Plazentatier", "A: Kloakentier, B: Plazentatier, C: Beuteltier", "A: Plazentatier, B: Beuteltier, C: Kloakentier"],
+            answer: 0,
+            explanation: "Kloakentiere legen Eier. Bei Beuteltieren wachsen die wenig entwickelten Jungtiere im Beutel weiter. Bei Plazentatieren erfolgt eine längere Entwicklung in der Gebärmutter."
+          },
+          {
+            id: "q2",
+            type: "understanding",
+            prompt: "Die Vorderseite eines Nagezahns besteht aus hartem Zahnschmelz, die Rückseite aus weicherem Zahnbein. Welches Ergebnis ist nach längerem Nagen zu erwarten?",
+            options: ["Das Zahnbein nutzt sich stärker ab, sodass der Zahnschmelz als scharfe Kante stehen bleibt.", "Der Zahnschmelz nutzt sich stärker ab, sodass eine Kante aus Zahnbein entsteht.", "Beide Schichten nutzen sich gleich stark ab, sodass der Zahn zunehmend stumpf wird.", "Das Zahnbein verhindert die Abnutzung, während nur der Zahnschmelz nachwächst."],
+            answer: 0,
+            explanation: "Das weichere Zahnbein wird schneller abgetragen. Die härtere Vorderseite bleibt länger stehen und bildet dadurch eine scharfe Kante."
+          },
+          {
+            id: "q3",
+            type: "application",
+            prompt: "Nach einer Behandlung ist die Zahl bestimmter Mikroorganismen im Vormagen eines Rinds stark reduziert. Das Tier frisst gleich viel Gras wie vorher, verliert aber an Gewicht. Welche Erklärung passt am besten?",
+            options: ["Schwer verdauliche Bestandteile des Grases werden schlechter abgebaut, sodass das Rind weniger Energie gewinnt.", "Das Gras wird schneller verdaut, weil keine Mikroorganismen mehr Nährstoffe für sich selbst verbrauchen.", "Vor allem die Wasseraufnahme ist gestört, während die Energiegewinnung aus dem Gras gleich bleibt.", "Das längere Wiederkäuen ersetzt die fehlenden Mikroorganismen vollständig, benötigt aber mehr Körpermasse."],
+            answer: 0,
+            explanation: "Die Mikroorganismen helfen beim Abbau pflanzlicher Nahrung. Werden es deutlich weniger, kann das Rind aus derselben Grasmenge weniger Energie gewinnen."
+          },
+          {
+            id: "q4",
+            type: "application",
+            prompt: "Eine Kuh hat gekalbt. Das Kalb saugt regelmässig, gleichzeitig wird das Euter stark durchblutet. Welche Erklärung verbindet diese Beobachtungen korrekt mit der Milchbildung?",
+            options: ["Die starke Durchblutung kühlt das Euter; die Milch selbst wurde bereits während der Trächtigkeit vollständig eingelagert.", "Hormone regen Drüsenzellen im Euter an, aus Stoffen des Blutes Milch zu bilden; das Saugen unterstützt die weitere Milchbildung und -abgabe.", "Das Saugen regt Mikroorganismen aus dem Pansen an, fertige Milch über das Blut in das Euter abzugeben.", "Nährstoffe gelangen aus dem Blut unverändert in das Euter; Hormone beeinflussen nur die Grösse, nicht aber die Tätigkeit der Drüsenzellen."],
+            answer: 1,
+            explanation: "Nach der Geburt steuern Hormone die Milchbildung und -abgabe. Drüsenzellen im Euter verarbeiten Stoffe aus dem Blut; regelmässiges Saugen trägt dazu bei, dass dieser Vorgang aufrechterhalten wird."
+          },
+          {
+            id: "q5",
+            type: "understanding",
+            prompt: "Fledermaus und Maulwurf besitzen in den Vorderextremitäten die gleichen grundlegenden Knochen. Bei der Fledermaus sind die Finger stark verlängert, beim Maulwurf sind Hand und Unterarm kurz und kräftig. Welche Aussage verbindet beide Beobachtungen korrekt?",
+            options: ["Die gleichen Knochen zeigen, dass beide Vorderextremitäten dieselbe Funktion erfüllen.", "Die unterschiedlichen Proportionen entstehen nur durch den Grössenunterschied der Tiere.", "Der gemeinsame Grundbauplan wurde bei der Fledermaus an das Fliegen und beim Maulwurf an das Graben angepasst.", "Die ähnliche Knochenabfolge entstand unabhängig, weil beide Arten vorwiegend Insekten fressen."],
+            answer: 2,
+            explanation: "Die Knochen folgen demselben Grundbauplan. Ihre unterschiedlichen Formen und Grössen stehen mit den verschiedenen Fortbewegungsweisen in Zusammenhang."
+          },
+          {
+            id: "q6",
+            type: "understanding",
+            prompt: "Ein Wildhüter möchte das ungefähre Alter einer Gämse und eines Rothirsches mithilfe ihrer Kopfstrukturen bestimmen. Welche Vorgehensweise ist fachlich begründet?",
+            options: ["Bei beiden Tieren entspricht die Zahl der Spitzen genau dem Alter in Jahren.", "Bei der Gämse können Wachstumsringe am bleibenden Horn Hinweise geben, beim Rothirsch ist dies wegen des jährlichen Geweihabwurfs nicht möglich.", "Beim Rothirsch zeigt die Dicke des Basts das genaue Alter, bei der Gämse die Länge des Hakens.", "Bei beiden Tieren kann das Alter nur während der Paarungszeit an der Grösse der Kopfstruktur bestimmt werden."],
+            answer: 1,
+            explanation: "Das Horn der Gämse bleibt erhalten und zeigt Wachstumsringe. Das Geweih des Rothirsches wird jedes Jahr abgeworfen und neu gebildet."
+          },
+          {
+            id: "q7",
+            type: "application",
+            prompt: "Bei zwei gleich grossen Säugetieren wird an einem kalten, windstillen Tag die Temperatur direkt über der Haut gemessen. Tier A besitzt dichtes Winterfell mit viel Unterwolle, Tier B kurzes, locker stehendes Fell. Bei welchem Messergebnis wirkt das Fell von Tier A als bessere Isolation?",
+            options: ["Über der Haut von Tier A ist es wärmer, weil im dichten Fell eine isolierende Luftschicht festgehalten wird.", "Über der Haut von Tier A ist es kälter, weil lange Haare die Wärme rascher an ihre Spitzen leiten.", "Bei beiden Tieren ist es gleich warm, weil nur die Dicke der Haut die Wärmeabgabe bestimmt.", "Über der Haut von Tier B ist es wärmer, weil locker stehende Haare mehr Luftbewegung zulassen."],
+            answer: 0,
+            explanation: "Dicht stehende Haare halten eine Luftschicht nahe am Körper fest. Diese bremst die Wärmeabgabe an die Umgebung."
+          },
+          {
+            id: "q8",
+            type: "application",
+            prompt: "Drei Sender liefern im Januar folgende Daten: Tier A senkt seine Körpertemperatur über längere Zeit stark und frisst nicht. Tier B verlässt sein Nest wiederholt und nutzt angelegte Nahrungsvorräte. Tier C bleibt wach, bewegt sich aber deutlich weniger. Welche Zuordnung passt zu den besprochenen Strategien?",
+            options: ["A: Eichhörnchen; B: Rothirsch; C: Siebenschläfer", "A: Rothirsch; B: Siebenschläfer; C: Eichhörnchen", "A: Siebenschläfer; B: Eichhörnchen; C: Rothirsch", "A: Siebenschläfer; B: Rothirsch; C: Eichhörnchen"],
+            answer: 2,
+            explanation: "Die drei Arten nutzen unterschiedliche Strategien. Der Siebenschläfer hält Winterschlaf, das Eichhörnchen Winterruhe und der Rothirsch bleibt wach, reduziert aber Aktivität und Energieverbrauch."
+          },
+          {
+            id: "q9",
+            type: "application",
+            prompt: "Das durchschnittliche Gewicht der Murmeltiere beträgt im April etwa 2,8 kg, im Oktober etwa 5,0 kg und im Dezember etwa 4,0 kg. Welche Schlussfolgerung wird durch diese Werte am besten gestützt?",
+            options: ["Die Tiere bauen bis Oktober Reserven auf und verbrauchen zu Beginn des Winterschlafs einen Teil davon.", "Die Tiere nehmen während des Winterschlafs weiter zu, weil sie ihren Stoffwechsel vollständig einstellen.", "Die Tiere verlieren zwischen April und Oktober Gewicht und gleichen diesen Verlust im Dezember aus.", "Die Werte zeigen, dass das Körpergewicht nicht mit dem Jahresverlauf zusammenhängt."],
+            answer: 0,
+            explanation: "Von April bis Oktober steigt das Gewicht um etwa 2,2 kg; bis Dezember sinkt es um etwa 1,0 kg. Das passt zum Aufbau und anschliessenden Verbrauch von Fettreserven."
+          },
+          {
+            id: "q10",
+            type: "application",
+            prompt: "Murmeltieren steht nach einem ungewöhnlich warmen Februar noch keine Nahrung zur Verfügung. Danach folgt erneut eine lange Kälteperiode. Welche Folge ist am wahrscheinlichsten?",
+            options: ["Die warme Phase verlängert automatisch den Winterschlaf und senkt den Energieverbrauch.", "Die Tiere können während der warmen Phase auch ohne Nahrung neue Fettreserven anlegen.", "Vorzeitiges Aufwachen und Aufwärmen verbraucht Fettreserven, die während der folgenden Kälteperiode fehlen können.", "Nach dem ersten Aufwachen bleibt der Körper ohne weiteren Energieaufwand dauerhaft warm."],
+            answer: 2,
+            explanation: "Das Aufwärmen des Körpers benötigt viel Energie. Ohne Nahrung werden Reserven verbraucht, die für die restliche Kälteperiode benötigt werden."
+          },
+          {
+            id: "q11",
+            type: "application",
+            prompt: "Ein Biber kann wegen einer Verletzung eine Hinterpfote mit Schwimmhäuten kaum einsetzen, Vorderpfoten und Kelle funktionieren normal. Welche Tätigkeit wird dadurch voraussichtlich am direktesten beeinträchtigt?",
+            options: ["Das Abnagen eines Astes, weil die Schneidezähne nur zusammen mit den Hinterpfoten arbeiten können.", "Der Antrieb beim Schwimmen, weil die Hinterpfoten einen wichtigen Teil der Vorwärtsbewegung erzeugen.", "Das Greifen und Platzieren kleiner Zweige, weil dies hauptsächlich mit den Hinterpfoten geschieht.", "Das Abdichten des Fells, weil die Schwimmhäute das wasserabweisende Fett bilden."],
+            answer: 1,
+            explanation: "Beim Biber wirken verschiedene Merkmale zusammen. Nagezähne und Vorderpfoten helfen bei der Holzverarbeitung, Hinterpfoten und Kelle unterstützen die Bewegung im Wasser."
+          },
+          {
+            id: "q12",
+            type: "application",
+            prompt: "Ein Biberdamm staut einen flachen Bach zu einem Teich und vernässt einen Teil der angrenzenden Wiese. Welche Erklärung verbindet den Vorteil für den Biber mit den Folgen für den Lebensraum am besten?",
+            options: ["Der schnellere Bach macht den Baueingang sicherer und trocknet gleichzeitig die Wiese aus.", "Der höhere Wasserstand erschwert dem Biber den Zugang zum Bau, schafft aber für alle Wiesenarten bessere Bedingungen.", "Der Teich schützt nur den Biber; andere Tiere und Pflanzen werden durch den Damm nicht beeinflusst.", "Der höhere Wasserstand kann Zugänge zum Bau schützen, während langsamere Strömung und feuchtere Böden für einige Arten neue und für andere schlechtere Lebensbedingungen schaffen."],
+            answer: 3,
+            explanation: "Das tiefere Wasser kann den Biberbau besser schützen. Gleichzeitig verändern sich Strömung und Bodenfeuchtigkeit, wodurch verschiedene Arten unterschiedlich betroffen sind."
+          },
+          {
+            id: "q13",
+            type: "understanding",
+            prompt: "Das Echo von Insekt A kehrt nach 4 Millisekunden zurück, das Echo von Insekt B nach 8 Millisekunden. Was gilt bei sonst gleichen Bedingungen?",
+            options: ["Insekt A ist ungefähr doppelt so weit entfernt wie Insekt B.", "Beide Insekten sind gleich weit entfernt, aber Insekt A ist grösser.", "Insekt A ist ungefähr halb so weit entfernt wie Insekt B.", "Aus der Zeit bis zum Echo lässt sich keine Entfernung ableiten."],
+            answer: 2,
+            explanation: "Je kürzer die Zeit bis zur Rückkehr des Echos, desto kürzer ist der Weg des Schalls. Insekt A befindet sich deshalb näher bei der Fledermaus."
+          },
+          {
+            id: "q14",
+            type: "application",
+            prompt: "In einem Jagdgebiet werden nach dem Einsatz eines Insektenvernichtungsmittels weniger Fluginsekten gezählt und Rückstände des Mittels in Fledermäusen gefunden. Danach ziehen die Fledermäuse weniger Jungtiere auf. Welche Aussage ist aufgrund dieser Angaben gerechtfertigt?",
+            options: ["Der geringere Fortpflanzungserfolg muss allein durch Nahrungsmangel verursacht sein; die Rückstände sind ohne Bedeutung.", "Der geringere Fortpflanzungserfolg muss allein durch die Rückstände verursacht sein; die Zahl der Beutetiere ist ohne Bedeutung.", "Sowohl weniger Nahrung als auch aufgenommene Rückstände kommen als Ursachen infrage; ihr jeweiliger Anteil lässt sich aus den Angaben noch nicht bestimmen.", "Die Beobachtungen beweisen, dass das Mittel die Echoortung verbessert und dadurch den Energieverbrauch erhöht."],
+            answer: 2,
+            explanation: "Beide Veränderungen können die Fledermäuse belasten. Ohne weitere Untersuchung lässt sich nicht entscheiden, wie stark Nahrungsmangel und Rückstände jeweils zum Ergebnis beitragen."
+          },
+          {
+            id: "q15",
+            type: "application",
+            prompt: "In einem Quartier finden Igel genügend Nahrung und Verstecke. Trotzdem werden nur wenige Tiere beobachtet; mehrere Zäune reichen bis zum Boden und Mähroboter laufen nachts. Welche beiden Änderungen setzen am direktesten bei den festgestellten Problemen an?",
+            options: ["Mehr Laubhaufen anlegen und zusätzliches Futter auslegen.", "Kleine Durchgänge in den Zäunen schaffen und Mähroboter nur tagsüber unter Aufsicht einsetzen.", "Die Rasenfläche verkleinern und sämtliche Büsche dicht einzäunen.", "Wasserstellen entfernen und Fallobst täglich vollständig beseitigen."],
+            answer: 1,
+            explanation: "Die Beobachtungen weisen auf unterbrochene Wanderwege und eine direkte Verletzungsgefahr hin. Durchgänge und ein sicherer Einsatz von Gartengeräten setzen genau dort an."
+          }
+        ]
+      }
+    ];
+    let quizAnswers = {};
+
+    function loadProgress() {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(storageKey)) || []; } catch (_) {}
+      checkboxes.forEach((checkbox) => {
+        checkbox.checked = saved.includes(checkbox.dataset.goal);
+      });
+    }
+
+    function updateProgress() {
+      const completed = checkboxes.filter((checkbox) => checkbox.checked).length;
+      const percent = checkboxes.length ? (completed / checkboxes.length) * 100 : 0;
+      progressBar.style.width = `${percent}%`;
+      progressLabel.textContent = `${completed} von ${checkboxes.length}`;
+      const selected = checkboxes.filter((checkbox) => checkbox.checked).map((checkbox) => checkbox.dataset.goal);
+      localStorage.setItem(storageKey, JSON.stringify(selected));
+    }
+
+    function filterGoals() {
+      const query = search.value.trim().toLocaleLowerCase("de-CH");
+      let visibleCards = 0;
+
+      cards.forEach((card) => {
+        let visibleGoals = 0;
+        card.querySelectorAll(".goal").forEach((goal) => {
+          const text = goal.textContent.toLocaleLowerCase("de-CH");
+          const matches = !query || text.includes(query) || card.dataset.title.toLocaleLowerCase("de-CH").includes(query);
+          goal.hidden = !matches;
+          if (matches) visibleGoals += 1;
+        });
+        card.hidden = visibleGoals === 0;
+        if (visibleGoals > 0) visibleCards += 1;
+      });
+
+      document.querySelectorAll(".chapter-divider").forEach((divider) => {
+        let node = divider.nextElementSibling;
+        let hasVisibleCard = false;
+        while (node && !node.classList.contains("chapter-divider")) {
+          if (node.classList.contains("objective-card") && !node.hidden) hasVisibleCard = true;
+          node = node.nextElementSibling;
+        }
+        divider.hidden = !hasVisibleCard;
+      });
+
+      emptyState.style.display = visibleCards === 0 ? "block" : "none";
+    }
+
+    function shuffledOptions(options) {
+      const shuffled = options.map((option, originalIndex) => ({ option, originalIndex }));
+      for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+      }
+      return shuffled;
+    }
+
+    function renderQuiz() {
+      try { quizAnswers = JSON.parse(localStorage.getItem(quizStorageKey)) || {}; } catch (_) { quizAnswers = {}; }
+
+      quizList.innerHTML = quizData.map((section) => {
+        const questions = section.questions.map((question, questionIndex) => {
+          const typeLabel = question.type === "understanding" ? "Verständnis" : "Anwendung";
+          const options = shuffledOptions(question.options).map(({ option, originalIndex }) => `
+            <label class="answer-option">
+              <input type="radio" name="quiz-${question.id}" value="${originalIndex}" ${quizAnswers[question.id] === originalIndex ? "checked" : ""}>
+              <span>${option}</span>
+            </label>`).join("");
+
+          return `
+            <article class="quiz-question" data-question="${question.id}">
+              <span class="question-type ${question.type === "application" ? "application" : ""}">Frage ${questionIndex + 1} · ${typeLabel}</span>
+              <fieldset>
+                <legend>${question.prompt}</legend>
+                <div class="answers">${options}</div>
+              </fieldset>
+              <div class="feedback" id="feedback-${question.id}" aria-live="polite"></div>
+            </article>`;
+        }).join("");
+
+        return `<div class="quiz-chapter" data-quiz-section="${section.id}"><div class="quiz-body">${questions}</div></div>`;
+      }).join("");
+
+      quizList.querySelectorAll('input[type="radio"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          const questionId = input.name.replace("quiz-", "");
+          quizAnswers[questionId] = Number(input.value);
+          localStorage.setItem(quizStorageKey, JSON.stringify(quizAnswers));
+          updateQuizAnalysis();
+        });
+      });
+
+      updateQuizAnalysis();
+    }
+
+    function updateQuizAnalysis() {
+      const totals = { understanding: 0, application: 0 };
+      const correctByType = { understanding: 0, application: 0 };
+      let answered = 0;
+      let correct = 0;
+      let total = 0;
+
+      quizData.forEach((section) => {
+        section.questions.forEach((question) => {
+          total += 1;
+          totals[question.type] += 1;
+          const selected = quizAnswers[question.id];
+          const feedback = document.querySelector(`#feedback-${question.id}`);
+          const hasAnswer = Number.isInteger(selected);
+          const isCorrect = hasAnswer && selected === question.answer;
+
+          if (hasAnswer) {
+            answered += 1;
+            feedback.className = `feedback ${isCorrect ? "correct" : "incorrect"}`;
+            feedback.innerHTML = `<strong>${isCorrect ? "Richtig" : "Noch nicht richtig"}</strong>${question.explanation}`;
+          } else {
+            feedback.className = "feedback";
+            feedback.textContent = "";
+          }
+
+          if (isCorrect) {
+            correct += 1;
+            correctByType[question.type] += 1;
+          }
+        });
+
+      });
+
+      const understandingRate = totals.understanding ? correctByType.understanding / totals.understanding : 0;
+      const applicationRate = totals.application ? correctByType.application / totals.application : 0;
+      const overallRate = total ? correct / total : 0;
+      const completionRate = total ? answered / total : 0;
+
+      document.querySelector("#readiness-score").textContent = answered ? `${Math.round(overallRate * 100)} %` : "–";
+      document.querySelector("#understanding-value").textContent = `${Math.round(understandingRate * 100)} %`;
+      document.querySelector("#application-value").textContent = `${Math.round(applicationRate * 100)} %`;
+      document.querySelector("#understanding-bar").style.width = `${understandingRate * 100}%`;
+      document.querySelector("#application-bar").style.width = `${applicationRate * 100}%`;
+
+      const state = document.querySelector("#readiness-state");
+      const detail = document.querySelector("#readiness-detail");
+
+      if (answered === 0) {
+        state.textContent = "Selbstcheck noch nicht gestartet";
+        detail.textContent = "Beantworte Verständnis- und Anwendungsfragen für eine Einschätzung.";
+        return;
+      }
+
+      let stateText;
+      if (completionRate < 0.5) {
+        stateText = "Selbstcheck läuft";
+      } else if (overallRate >= 0.85 && applicationRate >= 0.8) {
+        stateText = "Sehr gut vorbereitet";
+      } else if (overallRate >= 0.7 && applicationRate >= 0.6) {
+        stateText = "Gut vorbereitet";
+      } else if (overallRate >= 0.5) {
+        stateText = "Teilweise vorbereitet";
+      } else {
+        stateText = "Noch deutliche Lücken";
+      }
+      state.textContent = completionRate < 1 && completionRate >= 0.5 ? `Vorläufig: ${stateText}` : stateText;
+
+      let diagnosis;
+      if (understandingRate < 0.6) {
+        diagnosis = "Zentrale biologische Zusammenhänge sind noch unsicher.";
+      } else if (understandingRate >= 0.7 && applicationRate < 0.6) {
+        diagnosis = "Das Grundverständnis ist vorhanden, der Transfer auf neue Situationen ist noch unsicher. Auswendiglernen allein genügt noch nicht.";
+      } else if (applicationRate >= 0.75) {
+        diagnosis = "Du kannst dein Wissen überwiegend auf neue Situationen übertragen.";
+      } else {
+        diagnosis = "Das Verständnis ist teilweise vorhanden. Übe besonders die Anwendung auf neue Beispiele.";
+      }
+      detail.textContent = `${answered} von ${total} Fragen beantwortet. ${diagnosis}`;
+    }
+
+    checkboxes.forEach((checkbox) => checkbox.addEventListener("change", updateProgress));
+    search.addEventListener("input", filterGoals);
+    document.querySelector("#print-button").addEventListener("click", () => window.print());
+
+    loadProgress();
+    updateProgress();
+    renderQuiz();
+  </script>
+</body>
+</html>
