@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f5f1">
+<title>Montagsmaler – Fortpflanzung</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f1;--ink:#182c27;--muted:#65736d;--line:#e1e6df;--green:#23654e;--green-dark:#184b3a;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh}
+main{width:min(100%,680px);padding:44px 20px 24px;margin:auto}
+header{text-align:center;margin-bottom:30px}
+h1{font-size:clamp(27px,6vw,38px);font-weight:780;letter-spacing:-.045em;margin:0 0 4px}
+.subtitle{margin:0;color:var(--muted);font-size:15px}
+.stats{display:flex;justify-content:space-between;align-items:center;margin:0 3px 11px;font-size:14px;color:var(--muted);font-weight:600;gap:10px}
+.stats strong{color:var(--green);font-variant-numeric:tabular-nums}
+.game{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 40px #1737270b;overflow:hidden}
+.word-area{min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px;gap:13px}
+.tiles{display:flex;gap:6px;margin-bottom:8px}.tiles span{display:grid;place-items:center;width:38px;height:45px;background:#e9eeea;color:#8ca496;border:1px solid #dbe4dc;border-radius:9px;font-size:23px;font-weight:700}.tiles span:nth-child(2){transform:translateY(-6px);background:#dcebe0;color:#547c66}
+.word{margin:0;font-size:clamp(30px,7vw,51px);line-height:1.13;font-weight:780;letter-spacing:-.05em;max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+.note{font-size:15px;line-height:1.45;margin:0;color:var(--muted);max-width:400px}
+.tag{border-radius:999px;padding:5px 11px;background:#e5f0e9;color:var(--green-dark);font-size:12px;font-weight:700}.tag.hard{background:#faf1dc;color:#785c25}
+.controls{padding:0 24px 24px}.results{display:flex;gap:10px}.results button{flex:1}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.action{border:1px solid transparent;border-radius:12px;min-height:58px;padding:12px 16px;font-weight:700;font-size:16px}
+.primary{color:white;background:var(--green)}.primary:hover{background:var(--green-dark)}
+.secondary{background:#f2f5f1;color:var(--ink);border-color:var(--line)}.secondary:hover{background:#e8eee7}
+#reveal,#again{width:100%}
+button:focus-visible,a:focus-visible{outline:3px solid #8cad98;outline-offset:3px}
+.reset-row{text-align:center;margin:19px 0 0}.reset{border:0;background:transparent;color:var(--muted);padding:8px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+[hidden]{display:none!important}
+.footer{
+      margin-top:32px;
+      text-align:center;
+      font-size:11px;
+      color:rgba(0,0,0,0.3);
+    }
+
+    .footer a{
+      color:rgba(0,0,0,0.3);
+      text-decoration:none;
+    }
+
+    .footer a:hover{
+      text-decoration:underline;
+    }
+@media(max-width:480px){main{padding:27px 14px 20px}header{margin-bottom:22px}.word-area{min-height:260px;padding:25px 14px}.controls{padding:0 15px 17px}.action{font-size:15px;min-height:54px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Montagsmaler</h1><p class="subtitle">Biologie · Fortpflanzung</p></header>
+<div class="stats"><span id="round"></span><span><strong id="score">0</strong> erraten</span></div>
+<section class="game" aria-label="Spielkarte">
+<div class="word-area" aria-live="polite">
+<div class="tiles" id="tiles" aria-hidden="true"><span>?</span><span>?</span><span>?</span></div>
+<span class="tag" id="tag" hidden></span>
+<h2 class="word" id="word">Begriff verdeckt</h2>
+<p class="note" id="note">Nur die zeichnende Person darf den Begriff sehen.</p>
+</div>
+<div class="controls">
+<button class="action primary" id="reveal">Begriff aufdecken</button>
+<div class="results" id="results" hidden><button class="action secondary" id="next">Weiter</button><button class="action primary" id="win">Erraten</button></div>
+<button class="action primary" id="again" hidden>Neue Runde starten</button>
+</div>
+</section>
+<div class="reset-row"><button class="reset" id="reset">Spiel zurücksetzen</button></div>
+<div class="footer">
+      by <a href="https://samueltobler.github.io/gymi-tools" target="_blank" rel="noopener">Gymi-Tools</a>
+    </div>
+</main>
+<script>
+"use strict";
+// Alle Begriffe aus der bereitgestellten CSV-Datei.
+// Schwierigkeit nach zeichnerischer Darstellbarkeit.
+const easy = ["Spermium", "Eizelle", "Kondom"];
+const medium = ["Fortpflanzung", "Klon", "Zellteilung", "Befruchtung", "Zygote", "Chromosom", "Mutation", "Knospung", "Regeneration", "Verhütung", "Hormonspirale", "Eisprung", "Ultraschall", "Trisomie", "Mitose"];
+const hard = ["Meiose", "haploid", "diploid", "Zentromer", "Spindelapparat", "Äquatorialebene", "Cytokinese", "Crossing-over", "Allele", "Monosomie", "STI", "HIV", "HPV", "Insemination", "IVF", "ICSI"];
+const entries = [...easy.map(word=>({word,difficulty:"Einfach"})),...medium.map(word=>({word,difficulty:"Mittel"})),...hard.map(word=>({word,difficulty:"Schwer"}))];
+const $=id=>document.getElementById(id);
+let deck=[],current=null,count=0,score=0,revealed=false;
+function shuffle(items){const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
+function draw(){revealed=false;current=deck.pop()||null;if(current)count++;render()}
+function render(){
+ $("round").textContent=current?"Begriff "+count+" von "+entries.length:"Alle "+entries.length+" Begriffe gespielt";
+ $("score").textContent=score;
+ $("tiles").hidden=revealed||!current;$("tag").hidden=!revealed||!current;
+ $("tag").textContent=revealed&&current?current.difficulty:"";$("tag").className="tag"+(revealed&&current.difficulty==="Schwer"?" hard":"");
+ $("word").textContent=!current?"Geschafft!":revealed?current.word:"Begriff verdeckt";
+ $("note").textContent=!current?score+" von "+entries.length+" Begriffen erraten.":revealed?"Zeichne den Begriff, ohne zu sprechen oder zu schreiben.":"Nur die zeichnende Person darf den Begriff sehen.";
+ $("reveal").hidden=revealed||!current;$("results").hidden=!revealed||!current;$("again").hidden=!!current;
+}
+function reveal(){if(revealed||!current)return;revealed=true;render()}
+function finish(success){if(!revealed||!current)return;if(success)score++;draw()}
+function reset(){deck=shuffle(entries);count=0;score=0;draw()}
+$("reveal").onclick=reveal;$("next").onclick=()=>finish(false);$("win").onclick=()=>finish(true);$("again").onclick=reset;
+$("reset").onclick=()=>{if((count>1||revealed||!current)&&!confirm("Spielstand zurücksetzen?"))return;reset()};
+reset();
+</script>
+</body>
+</html>

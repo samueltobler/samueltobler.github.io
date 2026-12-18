@@ -1,1 +1,42 @@
-<meta http-equiv="refresh" content="0; URL='https://gymnasium.shinyapps.io/montagsmaler/" />
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montagsmaler – Biologie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#183329;font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:60px auto;padding:24px}h1{font-size:clamp(30px,6vw,48px);margin:0}p{color:#52665d}input{width:100%;padding:15px;border:1px solid #b8c9bf;border-radius:10px;font:inherit;background:white}ul{list-style:none;padding:0;display:grid;gap:10px}a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:white;border:1px solid #d9e3dc;border-radius:12px;color:#183329;text-decoration:none;font-weight:600}a:hover,a:focus-visible{border-color:#287b51;background:#e9f5ed}a span:last-child{color:#287b51;font-size:14px;white-space:nowrap}small{color:#52665d}button{font:inherit;padding:10px 18px;cursor:pointer} 
+.footer{
+      margin-top:32px;
+      text-align:center;
+      font-size:11px;
+      color:rgba(0,0,0,0.3);
+    }
+
+    .footer a{
+      color:rgba(0,0,0,0.3);
+      text-decoration:none;
+    }
+
+    .footer a:hover{
+      text-decoration:underline;
+    }
+
+
+.footer a, .footer a:hover, .footer a:focus-visible{display:inline;padding:0;background:none;border:0;border-radius:0;font-weight:normal;}
+</style>
+</head>
+<body><main><h1>Montagsmaler</h1><p>Biologie · Wähle ein Spiel aus.</p><input id="search" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"><p id="status" role="status">Spiele werden geladen …</p><ul id="games"></ul><button id="retry" hidden>Erneut laden</button><div class="footer">by <a href="https://samueltobler.github.io/gymi-tools" target="_blank" rel="noopener noreferrer">Gymi-Tools</a>
+    </div>
+</main>
+<script>
+const owner='samueltobler', repo='samueltobler.github.io', folder='biologie/montagsmaler';
+const base=`https://${owner}.github.io/`;
+const api=`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`;
+const search=document.getElementById('search'), list=document.getElementById('games'), status=document.getElementById('status'), retry=document.getElementById('retry');
+let games=[];
+function title(name){return name.replace(/\.html?$/i,'').replace(/[-_]+/g,' ').replace(/\b\p{L}/gu,c=>c.toLocaleUpperCase('de-CH'));}
+function render(){const q=search.value.trim().toLocaleLowerCase('de-CH');const shown=games.filter(g=>g.title.toLocaleLowerCase('de-CH').includes(q));list.replaceChildren();for(const g of shown){const li=document.createElement('li'),a=document.createElement('a'),name=document.createElement('span'),play=document.createElement('span');a.href=g.url;name.textContent=g.title;play.textContent='Spielen →';a.append(name,play);li.append(a);list.append(li);}status.textContent=shown.length?`${shown.length} ${shown.length===1?'Spiel':'Spiele'}`:q?'Keine passenden Spiele gefunden.':'Keine Spiele gefunden.';}
+async function load(){retry.hidden=true;status.textContent='Spiele werden geladen …';try{const res=await fetch(api);if(!res.ok)throw new Error(`GitHub: ${res.status}`);const entries=await res.json();if(!Array.isArray(entries))throw new Error('Ungültige Antwort');games=entries.filter(e=>e.type==='dir'&&!e.name.startsWith('.')||e.type==='file'&&/\.html?$/i.test(e.name)&&!/^index\.html?$/i.test(e.name)).map(e=>({title:title(e.name),url:base+e.path.split('/').map(encodeURIComponent).join('/')+(e.type==='dir'?'/':'')})).sort((a,b)=>a.title.localeCompare(b.title,'de-CH',{numeric:true}));render();}catch(e){status.textContent='Die Spiele konnten nicht geladen werden. Prüfe, ob das Repository öffentlich ist, oder versuche es später erneut.';retry.hidden=false;}}
+search.addEventListener('input',render);retry.addEventListener('click',load);load();
+</script></body></html>
