@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interaktives SVG-Modell des Querbrückenzyklus bei der Muskelkontraktion.">
+<title>Muskelkontraktion – Querbrückenzyklus</title>
+<style>
+:root{color-scheme:light;--ink:#292438;--muted:#686577;--border:#e6e1eb;--purple:#7652ac;--purple-dark:#55378a;--bg:#f7f6f9;--actin:#c7b3da;--myosin:#ea91aa;--tm:#b63c4e;--ca:#e9a52b;--adp:#3878b8;--atp:#e2f0fa;--pi:#579d86}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #b4a0da;outline-offset:3px}button:disabled{opacity:.45;cursor:default}a{color:inherit}main{max-width:1320px;margin:0 auto;padding:36px 32px 22px}.eyebrow{color:var(--purple-dark);font-size:.78rem;letter-spacing:.13em;font-weight:800;text-transform:uppercase;margin-bottom:7px}header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}h1{font-size:clamp(1.8rem,3.2vw,2.65rem);letter-spacing:-.045em;line-height:1.15;margin:0;font-weight:770}header p{margin:9px 0 0;color:var(--muted);font-size:1rem}.source-link{color:var(--purple-dark);font-size:.86rem;font-weight:600;text-decoration:none;white-space:nowrap;padding:8px 0}.source-link:hover{text-decoration:underline}.panel{background:white;border:1px solid var(--border);border-radius:18px;box-shadow:0 4px 18px #3a235d06;overflow:hidden}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:7px;background:#efecf3;border-radius:15px;border:1px solid var(--border);margin-bottom:18px}.step{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;border-radius:10px;padding:11px 12px;display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:650;line-height:1.25;min-height:61px}.step:hover{background:#faf8fc}.step[aria-current="step"]{background:white;border-color:#ded5ea;color:var(--purple-dark);box-shadow:0 2px 5px #59328f0b}.step .num{display:grid;place-items:center;border:1px solid #d7cde2;border-radius:50%;height:28px;width:28px;font-size:.8rem;flex-shrink:0;color:#7d699a}.step[aria-current="step"] .num{border-color:var(--purple-dark);background:var(--purple-dark);color:white}.layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(285px,1fr);gap:18px;align-items:stretch}.visual{display:flex;flex-direction:column;min-width:0}.visual-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 0}.visual-top h2{font-size:1.03rem;letter-spacing:-.02em;margin:0}.toggle{font-size:.84rem;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted);cursor:pointer}.toggle input{accent-color:var(--purple-dark);width:17px;height:17px}.scene-wrap{padding:5px 12px 0;position:relative;min-width:0}.scene{display:block;width:100%;height:auto;max-height:465px;overflow:visible}.svg-label{font-size:16px;fill:#494154;font-weight:650;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}.svg-small{font-size:13px;fill:#766981;font-weight:550;letter-spacing:.01em;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.leader{stroke:#8a7e95;stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}.labels-off .diagram-label{display:none}.legend{display:flex;align-items:center;gap:12px 17px;flex-wrap:wrap;padding:0 20px 15px;font-size:.79rem;color:var(--muted);border-bottom:1px solid #eeeaf2}.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #0001}.dot.line{height:5px;width:20px;border-radius:4px}.controls{padding:15px 20px 18px;margin-top:auto}.scrub{display:flex;align-items:center;gap:14px;margin-bottom:12px}.scrub input{width:100%;accent-color:var(--purple-dark);cursor:pointer;min-width:0}.readout{font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.control-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{height:40px;border:1px solid #ded8e6;border-radius:9px;background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--ink);padding:0 12px;font-weight:650;font-size:.87rem}.btn:hover{background:#f6f1fb}.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.btn.primary{background:var(--purple-dark);border-color:var(--purple-dark);color:white;min-width:116px}.btn.primary:hover{background:#654496}.btn.icon{width:40px;padding:0}.control-row .spacer{flex:1}.speed{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.8rem}.speed select{color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 5px;font-size:.85rem}.detail{display:flex;flex-direction:column;padding:24px;min-width:0}.stage-index{display:flex;align-items:center;gap:9px;color:var(--purple-dark);font-size:.8rem;font-weight:750}.stage-index .number{background:#eee8f5;border-radius:6px;padding:4px 8px}.detail h2{font-size:clamp(1.5rem,2.4vw,1.95rem);line-height:1.15;margin:16px 0 12px;letter-spacing:-.035em}.detail #description{font-size:1.035rem;line-height:1.5;margin:0;color:#4d475b;min-height:95px}.mechanism{background:#f6f3fa;border-left:3px solid #9071bd;padding:13px 14px;border-radius:0 9px 9px 0;margin:18px 0 20px;font-size:.93rem;line-height:1.5}.mechanism strong{display:block;color:#60478a;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}.state-title{font-size:.81rem;color:var(--muted);font-weight:700;margin:0 0 10px}.state-list{border-top:1px solid var(--border);margin:0}.state-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:.87rem}.state-row dt{color:var(--muted)}.state-row dd{font-weight:700;margin:0;text-align:right}.state-row .molecule{color:#385e85}.cycle-note{margin:auto 0 0;padding-top:16px;font-size:.82rem;color:var(--muted)}.overview{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.7fr) 1fr;gap:24px;align-items:center;padding:17px 24px}.overview h2{font-size:1rem;margin:0 0 5px;letter-spacing:-.02em}.overview p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}.overview svg{width:100%;display:block;max-height:140px}.foot{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:18px 0 0;color:#817a8b;font-size:.78rem;flex-wrap:wrap}.foot a{text-decoration:none}.foot a:hover{text-decoration:underline}@media(max-width:1000px){main{padding:25px 20px}.layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}.step{font-size:.82rem;padding:8px;gap:6px}.step .num{height:24px;width:24px}.detail{padding:18px}.legend{gap:10px 12px}}@media(max-width:760px){main{padding:20px 12px}header{align-items:flex-start;flex-direction:column;gap:2px;margin-bottom:15px}header p{font-size:.95rem}.source-link{padding:2px 0}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px;margin-bottom:12px}.step{flex-direction:column;text-align:center;justify-content:center;padding:8px 3px;font-size:.67rem;gap:5px;hyphens:auto;min-height:72px}.step .num{height:24px;width:24px}.layout{grid-template-columns:1fr;gap:12px}.visual-top{padding:13px 12px 0}.visual-top h2{font-size:.93rem}.scene-wrap{padding:0 2px}.legend{padding:4px 12px 13px;font-size:.73rem;gap:8px 10px}.controls{padding:12px}.control-row{gap:6px}.btn{padding:0 9px}.btn.primary{min-width:94px}.control-row .spacer{display:none}.speed{margin-left:auto}.detail #description{min-height:0}.overview{grid-template-columns:1fr;gap:8px;padding:15px 16px;margin-top:12px}.foot{padding-top:12px}.scene .svg-label{font-size:19px}.scene .svg-small{font-size:15px}}@media(max-width:395px){.speed{margin-left:0}.speed label{display:none}.legend{gap:8px}.btn.primary{min-width:88px}.step{font-size:.61rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Compact layout and comfortable controls. */
+main{max-width:1260px;padding:30px 28px 26px}
+header{display:block;margin-bottom:20px}
+h1{font-size:clamp(1.8rem,3vw,2.45rem)}
+header p{margin:5px 0 0}
+.steps{gap:5px;margin-bottom:15px;padding:6px}
+.step{min-height:58px;font-size:.94rem;line-height:1.2}
+.layout{grid-template-columns:minmax(0,2.35fr) minmax(252px,1fr);gap:15px}
+.scene-wrap{padding:8px 9px 0}
+.scene{max-height:470px}
+.legend{font-size:.83rem;padding:3px 20px 14px;gap:8px 15px}
+.controls{padding:12px 18px 16px}
+.scrub{margin-bottom:10px;min-height:25px}
+.scrub input{margin:0;height:24px}
+.control-row{gap:12px;justify-content:space-between;align-items:center}
+.transport,.settings{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.transport{flex-shrink:0}
+.settings{justify-content:flex-end;gap:12px}
+.btn{height:44px;font-size:.89rem;border-radius:9px}
+.btn.icon{width:44px}.btn.primary{min-width:122px}
+.toggle{font-size:.87rem;min-height:40px;gap:6px}
+.toggle input{width:19px;height:19px;margin:0}
+.speed{font-size:.86rem;gap:6px;white-space:nowrap}
+.speed select{min-height:40px;min-width:60px;appearance:none;padding:7px 26px 7px 10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4 3 3 3-3' fill='none' stroke='%23686577' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 8px center}
+.detail{padding:26px 24px;justify-content:flex-start}
+.detail h2{font-size:clamp(1.4rem,2.3vw,1.85rem);margin:0 0 13px}
+.detail #description{font-size:1.02rem;min-height:0;line-height:1.6}
+.state-list{margin-top:23px}
+.state-row{font-size:.9rem;padding:13px 0;gap:8px}
+.overview{margin-top:15px;padding:15px 22px}
+.overview p{font-size:.94rem}
+.credits{text-align:center;margin-top:23px;font-size:12px;color:#797180}
+.footer{
+      margin-top:32px;
+      text-align:center;
+      font-size:11px;
+      color:rgba(0,0,0,0.3);
+    }
+
+    .footer a{
+      color:rgba(0,0,0,0.3);
+      text-decoration:none;
+    }
+
+    .footer a:hover{
+      text-decoration:underline;
+    }
+@media(max-width:1060px){.layout{grid-template-columns:minmax(0,1.9fr) minmax(241px,1fr)}.detail{padding:20px 18px}.step{font-size:.85rem;padding:9px}.control-row{justify-content:center}.settings{gap:12px;justify-content:center}}
+@media(max-width:760px){main{padding:20px 12px 18px}header{margin-bottom:15px}.steps{margin-bottom:12px;gap:3px;padding:5px}.step{font-size:.72rem;min-height:71px;gap:4px;padding:7px 2px;line-height:1.16;overflow-wrap:anywhere}.step .num{width:24px;height:24px;font-size:.76rem}.layout{grid-template-columns:1fr;gap:12px}.scene-wrap{padding:5px 2px 0}.legend{font-size:.76rem;padding:2px 12px 12px;gap:7px 12px}.controls{padding:10px 12px 13px}.control-row{gap:7px}.transport{justify-content:center;width:100%}.settings{justify-content:center;width:100%;gap:14px}.toggle,.speed{font-size:.85rem}.btn.primary{min-width:116px}.detail{padding:18px}.detail h2{font-size:1.5rem;margin:0 0 8px}.detail #description{font-size:1rem}.state-list{margin-top:16px}.state-row{padding:9px 0}.overview{padding:13px 15px;gap:8px}.credits{margin-top:19px}}
+@media(max-width:385px){.settings{gap:8px}.toggle,.speed{font-size:.79rem}.speed label{display:inline}.step{font-size:.67rem}.credits{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Muskelkontraktion</h1><p>Querbrückenzyklus von Aktin und Myosin</p></header>
+<nav class="steps" aria-label="Phasen des Querbrückenzyklus">
+<button class="step" data-step="0" aria-current="step"><span class="num">1</span><span>Myosin<br>bereit</span></button>
+<button class="step" data-step="1"><span class="num">2</span><span>Ca²⁺ &amp; Bindung</span></button>
+<button class="step" data-step="2"><span class="num">3</span><span>Kraftschlag</span></button>
+<button class="step" data-step="3"><span class="num">4</span><span>ATP &amp; Lösung</span></button>
+<button class="step" data-step="4"><span class="num">5</span><span>ATP-Spaltung</span></button>
+</nav>
+<div class="layout">
+<section class="panel visual" aria-label="Animierte Darstellung">
+
+<div class="scene-wrap">
+<svg class="scene" id="scene" viewBox="0 0 840 440" role="img" aria-labelledby="svgTitle svgDesc">
+<title id="svgTitle">Animierter Querbrückenzyklus</title><desc id="svgDesc">Das violette Aktinfilament liegt über dem rosa Myosinfilament. Calcium bindet an Troponin, Tropomyosin gibt Bindungsstellen frei. Myosin bindet und zieht Aktin nach links. ATP löst die Bindung und die Hydrolyse spannt den Kopf erneut.</desc>
+<defs>
+<radialGradient id="bead" cx="34%" cy="30%" r="80%"><stop offset="0%" stop-color="#e3d7ee"/><stop offset="100%" stop-color="#b09ac8"/></radialGradient>
+<radialGradient id="backBead" cx="34%" cy="30%" r="80%"><stop offset="0%" stop-color="#d8c9e7"/><stop offset="100%" stop-color="#a78dbf"/></radialGradient>
+<radialGradient id="site" cx="42%" cy="35%" r="70%"><stop stop-color="#a17add"/><stop offset="100%" stop-color="#7651b8"/></radialGradient>
+<radialGradient id="troponin" cx="32%" cy="25%" r="85%"><stop stop-color="#db7184"/><stop offset="100%" stop-color="#b82e4b"/></radialGradient>
+<linearGradient id="headGrad"><stop stop-color="#f2afbf"/><stop offset="100%" stop-color="#e98ba4"/></linearGradient>
+<linearGradient id="filamentGrad" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f3b2c2"/><stop offset="100%" stop-color="#df7996"/></linearGradient>
+<clipPath id="actinClip"><rect x="90" y="76" width="660" height="160" rx="2"/></clipPath>
+<linearGradient id="fade" x1="0" x2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".07" stop-color="white"/><stop offset=".93" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<mask id="actinMask"><rect x="90" y="76" width="660" height="160" fill="url(#fade)"/></mask>
+<marker id="arrowPurple" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="20" refX="16" refY="10" orient="auto"><path d="M1 1 L16 10 L1 19 Z" fill="#634196" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></marker>
+<marker id="arrowPink" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="20" refX="16" refY="10" orient="auto"><path d="M1 1 L16 10 L1 19 Z" fill="#8c304e" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></marker>
+</defs>
+<!-- Dynamic molecular elements are drawn as native SVG paths, circles and groups. -->
+<g id="actinTrain" clip-path="url(#actinClip)" mask="url(#actinMask)"><g id="actinMoving"><g id="beads"></g><g id="regulator"><path id="tropomyosinBack" d="" fill="none" stroke="#913247" stroke-width="9" stroke-linecap="round" opacity=".72"/><path id="tropomyosinFront" d="" fill="none" stroke="#b63c4e" stroke-width="11" stroke-linecap="round"/><path id="tropomyosinHighlight" d="" fill="none" stroke="#e37683" stroke-width="2" stroke-linecap="round" opacity=".8"/><g id="troponins"></g></g></g></g>
+<g id="calciumParticles"></g>
+<g id="leftArrow" opacity="0"><path d="M540 86 H316" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M540 86 H316" fill="none" stroke="#634196" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowPurple)"/><text x="428" y="67" text-anchor="middle" class="svg-label diagram-label" style="fill:#634196;font-weight:750">zur Sarkomermitte</text></g>
+<g id="myosinFilament">
+<rect x="166" y="340" width="508" height="51" rx="4" fill="url(#filamentGrad)" stroke="#a5506d" stroke-width="2"/>
+<path d="M166 351H674 M166 361H674 M166 371H674 M166 381H674" stroke="#a5506d" stroke-opacity=".8" stroke-width="1.7"/>
+<path d="M177 345H662" stroke="#ffe4ea" stroke-width="2" opacity=".75"/>
+</g>
+<path id="ghostHead" fill="#efb1c4" fill-opacity=".27" stroke="#ad7990" stroke-width="2" stroke-dasharray="5 5" opacity="0"/>
+<path id="myosinHead" fill="url(#headGrad)" stroke="#a5506d" stroke-width="2.8" stroke-linejoin="round"/>
+
+<circle id="contact" cx="520" cy="205" r="11" fill="none" stroke="#7853ad" stroke-width="2" opacity="0"/>
+<g id="adp" opacity="1"><circle r="24" fill="#3878b8" stroke="#285e91" stroke-width="2"/><text y="5.5" fill="#fff" text-anchor="middle" font-size="15" font-weight="800">ADP</text></g>
+<g id="phosphate" opacity="1"><circle r="15" fill="#d9efe5" stroke="#488c76" stroke-width="2"/><text y="5" fill="#28654f" text-anchor="middle" font-size="14" font-weight="800">P<tspan baseline-shift="sub" font-size="10">i</tspan></text></g>
+<g id="atp" opacity="0"><circle r="26" fill="#fff2cb" opacity=".8"/><circle r="23" fill="#e2f0fa" stroke="#3878b8" stroke-width="2"/><text y="5.5" fill="#244b6b" text-anchor="middle" font-size="16" font-weight="800">ATP</text></g>
+<g id="headMotion" opacity="0"><path id="curveHalo" d="M550 318Q490 269 424 318" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path id="curveArrow" d="M550 318Q490 269 424 318" stroke="#8c304e" stroke-width="4.5" fill="none" stroke-linecap="round" marker-end="url(#arrowPink)"/></g>
+<g id="labels" class="diagram-label">
+<path class="leader" d="M115 98 H185 L223 146"/><circle cx="223" cy="146" r="2.6" fill="#8a7e95"/><text x="110" y="91" class="svg-label">Aktin</text>
+<path id="tmLeader" class="leader" d="M620 82H660L665 151"/><circle id="tmDot" cx="665" cy="151" r="2.6" fill="#8a7e95"/><text x="670" y="86" text-anchor="end" class="svg-label">Tropomyosin</text>
+<path id="troLeader" class="leader" d="M100 238H161L200 170"/><circle id="troDot" cx="200" cy="170" r="2.6" fill="#8a7e95"/><text x="99" y="232" class="svg-label">Troponin</text>
+<path id="siteLeader" class="leader" d="M95 282H249L340 205"/><circle id="siteDot" cx="340" cy="205" r="2.6" fill="#8a7e95"/><text x="94" y="267" class="svg-label">Myosin-</text><text x="94" y="286" class="svg-label">Bindungsstelle</text>
+<path id="headLeader" class="leader" d="M690 260H622L536 255"/><circle id="headDot" cx="536" cy="255" r="2.6" fill="#8a7e95"/><text id="headLabelText" x="694" y="255" text-anchor="end" class="svg-label">Myosinkopf</text>
+<path class="leader" d="M420 391V411"/><text x="420" y="432" text-anchor="middle" class="svg-label">Myosinfilament</text>
+</g>
+</svg>
+</div>
+<div class="legend" aria-label="Farblegende"><span><i class="dot" style="background:#e0a0b4"></i>Myosin</span><span><i class="dot" style="background:#c5afd9"></i>Aktin</span><span><i class="dot line" style="background:#b63c4e"></i>Tropomyosin</span><span><i class="dot" style="background:#b82e4b"></i>Troponin</span><span><i class="dot" style="background:#e9a52b"></i>Ca²⁺</span><span><i class="dot" style="background:#3878b8"></i>ADP</span><span><i class="dot" style="background:#d9efe5;border-color:#488c76"></i>Pᵢ</span><span><i class="dot" style="background:#e2f0fa;border-color:#3878b8"></i>ATP</span></div>
+<div class="controls">
+<div class="scrub"><input id="scrubber" type="range" min="0" max="500" step="1" value="0" aria-label="Animationsverlauf" aria-valuetext="Schritt 1 von 5"></div>
+<div class="control-row"><div class="transport">
+<button class="btn icon" id="reset" title="Von vorne beginnen" aria-label="Von vorne beginnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 6.1M3 11V4m0 7h7"/></svg></button>
+<button class="btn icon" id="prev" title="Vorheriger Schritt" aria-label="Vorheriger Schritt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 6l-10 6 10 6Z"/></svg></button>
+<button class="btn primary" id="play"><svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l13 7-13 7Z" fill="currentColor" stroke="none"/></svg><span id="playText">Abspielen</span></button>
+<button class="btn icon" id="next" title="Nächster Schritt" aria-label="Nächster Schritt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 6l10 6-10 6Z"/></svg></button>
+</div><div class="settings">
+<label class="toggle"><input id="labelToggle" type="checkbox" checked> Beschriftung</label>
+<label class="toggle"><input type="checkbox" id="loop" checked> Wiederholen</label>
+<div class="speed"><label for="speed">Tempo</label><select id="speed"><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+</div></div>
+</div>
+</section>
+<aside class="panel detail" aria-labelledby="phaseTitle">
+<h2 id="phaseTitle">Myosin ist vorgespannt</h2>
+<p id="description">Die ATP-Spaltung hat Myosin vorgespannt. Ohne Ca²⁺ verdeckt Tropomyosin die Bindungsstellen auf dem Aktin.</p>
+<dl class="state-list">
+<div class="state-row"><dt>Ca²⁺ / Troponin</dt><dd id="caState">nicht gebunden</dd></div>
+<div class="state-row"><dt>Bindungsstellen</dt><dd id="siteState">blockiert</dd></div>
+<div class="state-row"><dt>Myosin–Aktin</dt><dd id="bridgeState">gelöst</dd></div>
+<div class="state-row"><dt>Am Myosinkopf</dt><dd class="molecule" id="nucState">ADP + Pᵢ</dd></div>
+</dl>
+
+</aside>
+</div>
+<section class="panel overview">
+<svg viewBox="0 0 590 145" role="img" aria-label="Sarkomer: Aktinfilamente gleiten von beiden Seiten zur Sarkomermitte; Z-Scheiben nähern sich an.">
+<defs><marker id="sarcoArrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0 0L11 7L0 14Z" fill="#634196"/></marker></defs>
+<text x="295" y="13" fill="#686577" font-size="12" text-anchor="middle" font-weight="650">Sarkomermitte</text>
+<path d="M295 23V105" stroke="#afa7bc" stroke-dasharray="4 4"/>
+<g id="sarcLeft"><path d="M65 25v84" stroke="#7652ac" stroke-width="5" stroke-linecap="round"/><path d="M65 43h155 M65 91h155" stroke="#bba5d4" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 12"/><path d="M65 43h155 M65 91h155" stroke="#b63c4e" stroke-width="2.4" stroke-linecap="round"/><text x="65" y="122" text-anchor="middle" fill="#686577" font-size="11">Z-Scheibe</text></g>
+<g id="sarcRight"><path d="M525 25v84" stroke="#7652ac" stroke-width="5" stroke-linecap="round"/><path d="M370 43h155 M370 91h155" stroke="#bba5d4" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 12"/><path d="M370 43h155 M370 91h155" stroke="#b63c4e" stroke-width="2.4" stroke-linecap="round"/><text x="525" y="122" text-anchor="middle" fill="#686577" font-size="11">Z-Scheibe</text></g>
+<rect x="179" y="62" width="232" height="12" rx="6" fill="#e897ad" stroke="#ad5671" stroke-width="1.5"/>
+<g stroke="#ad5671" stroke-width="2" stroke-linecap="round"><path d="M196 62l12-13m14 13 12-13m14 13 12-13m14 13 12-13m18 13-12-13m38 13-12-13m38 13-12-13m38 13-12-13M196 74l12 13m14-13 12 13m14-13 12 13m14-13 12 13m18-13-12 13m38-13-12 13m38-13-12 13m38-13-12 13"/></g>
+<g id="sarcArrows" opacity=".88" stroke="#634196" stroke-width="3" stroke-linecap="round" fill="none" marker-end="url(#sarcoArrow)"><path d="M100 20h60"/><path d="M490 20h-60"/></g>
+<path id="sarcBracket" d="M65 128v6H525v-6" stroke="#b2a9bd" stroke-width="1.2" fill="none"/>
+<text x="295" y="143" text-anchor="middle" font-size="11" font-weight="650" fill="#686577">Länge des Sarkomers</text>
+</svg>
+<div><h2>Verkürzung des Sarkomers</h2><p>Aktin gleitet zur Sarkomermitte. Die Z-Scheiben nähern sich an; die Filamente bleiben gleich lang.</p></div>
+</section>
+<footer class="credits"><div>Basierend auf den Unterrichtsmaterialien von Samuel Tobler</div>
+<div class="footer">
+      by <a href="https://samueltobler.github.io/gymi-tools" target="_blank">Gymi-Tools</a>
+    </div></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent?.appendChild(e);return e};
+const set=(e,attrs)=>{for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v)};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
+const mix=(a,b,t)=>a+(b-a)*t;
+const progress=(v,a,b)=>smooth((v-a)/(b-a));
+const T=60, PERIOD=300;
+const beadGroup=$('beads'),troGroup=$('troponins');
+let troponins=[];
+for(let x=-370;x<1400;x+=T){
+  el('circle',{cx:x+30,cy:153+4*Math.sin((x+30)/T*Math.PI/2),r:28,fill:'url(#backBead)',stroke:'#aa96c1','stroke-width':1.4},beadGroup);
+}
+for(let x=-380;x<1400;x+=T){
+  el('circle',{cx:x,cy:184,r:29,fill:'url(#bead)',stroke:'#b09ac7','stroke-width':1.6},beadGroup);
+  el('ellipse',{cx:x-8,cy:174,rx:13,ry:8,fill:'#f8f1fc',opacity:.35},beadGroup);
+  el('ellipse',{cx:x,cy:195+8*Math.sin(x/PERIOD*Math.PI*2),rx:12,ry:10,fill:'url(#site)',stroke:'#7150af','stroke-width':.6},beadGroup);
+}
+for(let x=-360;x<1400;x+=PERIOD){
+  const g=el('g',{transform:'translate('+x+' 160)'},troGroup);
+  el('circle',{cx:-10,cy:-7,r:13,fill:'url(#troponin)',stroke:'#8f2d45','stroke-width':1.8},g);
+  el('circle',{cx:7,cy:3,r:15,fill:'url(#troponin)',stroke:'#8f2d45','stroke-width':1.8},g);
+  el('circle',{cx:3,cy:-2,r:4,fill:'#f59aaa',opacity:.65},g);
+  const boundCa=el('g',{transform:'translate(-7 -22)',opacity:0},g);
+  el('circle',{r:11,fill:'#f2b342',stroke:'#c98a18','stroke-width':1.7},boundCa);
+  const ct=el('text',{y:3.5,'text-anchor':'middle','font-size':8,'font-weight':800,fill:'#734b09'},boundCa);ct.textContent='Ca²⁺';
+  troponins.push({x,g,boundCa});
+}
+const caG=$('calciumParticles');let ions=[];
+for(let i=0;i<5;i++){
+ const g=el('g',{},caG);
+ el('circle',{r:12,fill:'#f2b342',stroke:'#c98a18','stroke-width':1.7},g);
+ el('circle',{cx:-3,cy:-4,r:3,fill:'#ffe4a2',opacity:.9},g);
+ const tx=el('text',{y:4,'text-anchor':'middle','font-size':8.5,'font-weight':800,fill:'#734b09'},g);tx.textContent='Ca²⁺';
+ ions.push(g);
+}
+function wave(y,amp,phase=0){
+ let d='';
+ for(let x=-450;x<=1500;x+=15){const yy=y+amp*Math.sin((x+phase)/PERIOD*Math.PI*2);d+=(d?'L':'M')+x+' '+yy.toFixed(2)+' ';}
+ return d;
+}
+const stageData=[
+ {title:'Myosin ist vorgespannt',description:'Die ATP-Spaltung hat Myosin vorgespannt. Ohne Ca²⁺ verdeckt Tropomyosin die Bindungsstellen auf dem Aktin.'},
+ {title:'Calcium ermöglicht die Bindung',description:'Ca²⁺ bindet an Troponin. Tropomyosin verschiebt sich und gibt die Bindungsstellen frei. Myosin bindet an Aktin.'},
+ {title:'Kraftschlag',description:'Myosin gibt Pᵢ ab. Der Kopf klappt um und zieht das Aktinfilament zur Sarkomermitte. Anschliessend wird ADP freigesetzt.'},
+ {title:'ATP löst die Querbrücke',description:'ATP bindet an Myosin und löst die Verbindung zu Aktin. Das Aktinfilament bleibt in seiner verschobenen Position.'},
+ {title:'ATP-Spaltung',description:'Myosin spaltet ATP in ADP und Pᵢ. Der Kopf richtet sich wieder auf. Bei verfügbarem Ca²⁺ kann er erneut an Aktin binden.'}
+];
+const duration=[2200,4100,4500,3400,3500], END=4.99999, buttons=[...document.querySelectorAll('.step')];
+let phase=0,cycles=0,playing=false,frame=null,last=0,stageShown=-1,lastRepeating=-1,selectedPhaseStart=null;
+function headPath(x,y){
+ const jx=454,jy=310,dx=x-jx,dy=y-jy,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy,py=ux;
+ const p=(a,b)=>[(jx+ux*a+px*b).toFixed(1),(jy+uy*a+py*b).toFixed(1)].join(' ');
+ return 'M 342 340 C 397 340 428 332 '+p(10,-14)+' C '+p(L*.27,-18)+' '+p(L*.42,-31)+' '+p(L*.71,-28)+' C '+p(L*1.10,-25)+' '+p(L*1.14,22)+' '+p(L*.76,27)+' C '+p(L*.43,26)+' '+p(L*.27,17)+' '+p(4,16)+' C 464 344 410 349 342 349 Z';
+}
+const placed=(id,x,y,alpha)=>set($(id),{transform:'translate('+x.toFixed(2)+' '+y.toFixed(2)+')',opacity:alpha.toFixed(3)});
+function update(){
+ const s=Math.min(4,Math.floor(phase)),f=phase-s,repeat=cycles>0;
+ let ca=repeat?1:0,bound=0,headX=520,headY=227,stroke=0,adp=1,pi=1,atp=0,piOut=0,adpOut=0,arrive=0,ghost=0,arrow=0,resetArrow=0;
+ // The top of the head contacts the lower surface of the actin subunit.
+ const contactY=204;
+ if(s===1){
+   ca=repeat?1:progress(f,.02,.37);
+   bound=progress(f,.50,.93);headY=mix(227,contactY,bound);
+ }else if(s===2){
+   ca=1;bound=1;stroke=progress(f,.20,.76);headX=mix(520,460,stroke);headY=contactY;
+   piOut=progress(f,.04,.25);pi=1-progress(f,.20,.38);adpOut=progress(f,.74,.95);adp=1-progress(f,.85,.99);ghost=progress(f,.19,.32)*.72;arrow=progress(f,.10,.24);
+ }else if(s===3){
+   ca=1;stroke=1;headX=460;adp=0;pi=0;arrive=progress(f,.03,.49);atp=progress(f,.02,.13);
+   const release=progress(f,.49,.88);bound=1-release;headY=mix(contactY,244,release);
+ }else if(s===4){
+   ca=1;stroke=1;const cock=progress(f,.25,.90);headX=mix(460,520,cock);headY=mix(244,227,cock);
+   atp=1-progress(f,.04,.22);adp=progress(f,.12,.31);pi=adp;ghost=progress(f,.20,.33)*.68;resetArrow=progress(f,.15,.31);
+ }
+ const shift=((cycles%5)*T+stroke*T)%PERIOD;
+ set($('actinMoving'),{transform:'translate('+(-shift)+' 0)'});
+ const tmY=mix(195,147,ca);
+ set($('tropomyosinFront'),{d:wave(tmY,8)});
+ set($('tropomyosinHighlight'),{d:wave(tmY-3,8)});
+ set($('tropomyosinBack'),{d:wave(181-ca*12,8,150)});
+ const troY=tmY-5;
+ troponins.forEach(({x,g,boundCa})=>{set(g,{transform:'translate('+x+' '+(troY+8*Math.sin(x/PERIOD*Math.PI*2))+')'});set(boundCa,{opacity:progress(ca,.82,1)});});
+ // Calcium follows the troponin complex as actin slides. Extra ions remain free.
+ let visibleTro=troponins.map(o=>({x:o.x-shift,y:troY+8*Math.sin(o.x/PERIOD*Math.PI*2)})).filter(o=>o.x>114&&o.x<726);
+ let free=[{x:255,y:82},{x:352,y:36},{x:595,y:37},{x:453,y:46},{x:570,y:91}];
+ ions.forEach((e,i)=>{
+   let p=free[i];
+   if(i<2){
+    const n=i===0?240:540, tx=n-shift-7,ty=troY+8*Math.sin(n/PERIOD*Math.PI*2)-22;
+    placedIon(e,mix(p.x,tx,ca),mix(p.y,ty,ca),1-progress(ca,.81,1));
+   }else{placedIon(e,p.x,p.y,1-ca*.90)}
+ });
+ function placedIon(e,x,y,o){set(e,{transform:'translate('+x.toFixed(2)+' '+y.toFixed(2)+')',opacity:o})}
+ set($('myosinHead'),{d:headPath(headX,headY)});
+ set($('ghostHead'),{d:headPath(s===4?460:520,s===4?244:contactY),opacity:ghost});
+ set($('headMotion'),{opacity:Math.max(arrow,resetArrow)});
+ const arc=s===4?'M424 318 Q490 269 550 318':'M550 318 Q490 269 424 318';
+ set($('curveArrow'),{d:arc});set($('curveHalo'),{d:arc});
+ set($('leftArrow'),{opacity:arrow});
+ set($('contact'),{cx:headX,cy:195+8*Math.sin((headX+shift)/PERIOD*Math.PI*2),opacity:bound*.70});
+ // Nucleotides move into and away from the pocket near the head.
+ const nx=mix(482,headX,.65)+25,ny=mix(310,headY,.45);
+ placed('adp',nx+adpOut*100,ny+adpOut*14,adp);
+ placed('phosphate',nx+35+piOut*55,ny-24-piOut*37,pi);
+ placed('atp',mix(730,nx,arrive||(s===4?1:0)),mix(300,ny,arrive||(s===4?1:0)),atp);
+ const nearTro=visibleTro.find(o=>o.x>155&&o.x<420)||visibleTro[0]||{x:240,y:troY};
+ set($('troLeader'),{d:'M100 238H161L'+nearTro.x+' '+(nearTro.y+2)});
+ set($('troDot'),{cx:nearTro.x,cy:nearTro.y+2});
+ const targetSite=340-(shift%T),siteY=195+8*Math.sin((targetSite+shift)/PERIOD*Math.PI*2);set($('siteLeader'),{d:'M95 282H249L'+targetSite+' '+siteY});set($('siteDot'),{cx:targetSite,cy:siteY});
+ const tmLabelX=685, sourceX=tmLabelX+shift, tmLabelY=tmY+8*Math.sin(sourceX/PERIOD*Math.PI*2);
+ set($('tmLeader'),{d:'M620 91H660L'+tmLabelX+' '+tmLabelY});set($('tmDot'),{cx:tmLabelX,cy:tmLabelY});
+ const hpx=mix(454,headX,.74),hpy=mix(310,headY,.74);
+ const hm=Math.max(arrow,resetArrow)>0.4; set($('headLabelText'),{y:hm?241:255});
+ set($('headLeader'),{d:hm?'M694 246H633L610 225H'+(hpx+26)+'L'+(hpx+13)+' '+(hpy-14):'M690 260H622L'+(hpx+13)+' '+hpy});set($('headDot'),{cx:hpx+13,cy:hpy-(hm?14:0)});
+ const shortening=Math.min(4,cycles+stroke)*9;
+ set($('sarcLeft'),{transform:'translate('+shortening+' 0)'});
+ set($('sarcRight'),{transform:'translate('+(-shortening)+' 0)'});
+ set($('sarcBracket'),{d:'M'+(65+shortening)+' 128v6H'+(525-shortening)+'v-6'});
+ set($('sarcArrows'),{opacity:.83+arrow*.17});
+ if(s!==stageShown||Number(repeat)!==lastRepeating){
+  stageShown=s;lastRepeating=Number(repeat);
+  buttons.forEach((b,i)=>i===s?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+  const data=stageData[s];$('phaseTitle').textContent=data.title;$('description').textContent=s===0&&repeat?'Nach der ATP-Spaltung ist der Myosinkopf wieder vorgespannt und kann an die nächste freie Bindungsstelle binden.':data.description;
+ }
+ $('caState').textContent=ca>=.75?'gebunden':ca>.05?'bindet':'nicht gebunden';
+ $('siteState').textContent=ca>=.75?'frei':ca>.05?'werden frei':'blockiert';
+ $('bridgeState').textContent=bound>=.85?'gebunden':bound>.05?(s===3?'löst sich':'bindet'):'gelöst';
+ $('nucState').textContent=s===4?(f<.15?'ATP':f<.30?'ATP → ADP + Pᵢ':'ADP + Pᵢ'):atp>.65&&arrive>.84?'ATP':pi>.5&&adp>.5?'ADP + Pᵢ':adp>.5?'ADP':'–';
+ $('scrubber').value=Math.round(phase*100);$('scrubber').setAttribute('aria-valuetext','Schritt '+(s+1)+' von 5');
+ $('prev').disabled=s===0&&cycles===0;
+}
+function changePlaying(v){
+ playing=v;$('playText').textContent=v?'Pause':'Abspielen';$('play').setAttribute('aria-label',v?'Animation pausieren':'Animation abspielen');$('playIcon').innerHTML=v?'<path d="M8 5H11V19H8ZM14 5H17V19H14Z" fill="currentColor" stroke="none"/>':'<path d="M7 5l13 7-13 7Z" fill="currentColor" stroke="none"/>';
+ if(v){if(selectedPhaseStart!==null){phase=selectedPhaseStart;selectedPhaseStart=null;}else if(phase>=END){phase=0;cycles=0;}update();last=performance.now();frame=requestAnimationFrame(tick)}else if(frame!==null){cancelAnimationFrame(frame);frame=null;}
+}
+function tick(now){
+ if(!playing)return;
+ let dt=Math.min(100,now-last)*Number($('speed').value);last=now;
+ while(dt>0&&playing){const s=Math.min(4,Math.floor(phase)),avail=(s+1-phase)*duration[s];if(dt<avail){phase+=dt/duration[s];dt=0}else{dt-=avail;phase=s+1;if(phase>=5){if($('loop').checked){phase=0;cycles++}else{phase=END;changePlaying(false);break}}}}
+ update();if(playing)frame=requestAnimationFrame(tick);
+}
+function goStep(s){
+ changePlaying(false);
+ if(s<0){if(cycles===0)s=0;else{cycles--;s=4}}
+ if(s>4){cycles++;s=0}
+ // Manual selection shows the completed state of the selected phase.
+ const sample=[0,.96,.985,.96,.97];phase=s+sample[s];selectedPhaseStart=s;update();
+}
+buttons.forEach((b,i)=>b.addEventListener('click',()=>goStep(i)));
+$('play').addEventListener('click',()=>changePlaying(!playing));
+$('prev').addEventListener('click',()=>goStep(Math.floor(phase)-1));
+$('next').addEventListener('click',()=>goStep(Math.floor(phase)+1));
+$('reset').addEventListener('click',()=>{changePlaying(false);phase=0;cycles=0;selectedPhaseStart=null;update()});
+$('scrubber').addEventListener('input',e=>{changePlaying(false);phase=Math.min(END,Number(e.target.value)/100);selectedPhaseStart=null;update()});
+$('labelToggle').addEventListener('change',e=>$('scene').classList.toggle('labels-off',!e.target.checked));
+document.addEventListener('keydown',e=>{if(e.target.matches('input,button,select,a,textarea'))return;if(e.code==='Space'){e.preventDefault();changePlaying(!playing)}if(e.key==='ArrowRight'){e.preventDefault();goStep(Math.floor(phase)+1)}if(e.key==='ArrowLeft'){e.preventDefault();goStep(Math.floor(phase)-1)}});
+update();
+</script>
+</body>
+</html>
