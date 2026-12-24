@@ -26,7 +26,7 @@
 .footer a, .footer a:hover, .footer a:focus-visible{display:inline;padding:0;background:none;border:0;border-radius:0;font-weight:normal;}
 </style>
 </head>
-<body><main><h1>Lernziele</h1><p>Biologie · Samuel Tobler</p><input id="search" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen"><p id="status" role="status">Spiele werden geladen …</p><ul id="games"></ul><button id="retry" hidden>Erneut laden</button><div class="footer">by <a href="https://samueltobler.github.io/gymi-tools" target="_blank" rel="noopener noreferrer">Gymi-Tools</a>
+<body><main><h1>Lernziele</h1><p>Biologie · Samuel Tobler</p><input id="search" type="search" placeholder="Lernziele suchen …" aria-label="Lernziele suchen"><p id="status" role="status">Lernziele werden geladen …</p><ul id="games"></ul><button id="retry" hidden>Erneut laden</button><div class="footer">by <a href="https://samueltobler.github.io/gymi-tools" target="_blank" rel="noopener noreferrer">Gymi-Tools</a>
     </div>
 </main>
 <script>
@@ -36,7 +36,7 @@ const api=`https://api.github.com/repos/${owner}/${repo}/contents/${folder}`;
 const search=document.getElementById('search'), list=document.getElementById('games'), status=document.getElementById('status'), retry=document.getElementById('retry');
 let games=[];
 function title(name){return name.replace(/\.html?$/i,'').replace(/[-_]+/g,' ').replace(/\b\p{L}/gu,c=>c.toLocaleUpperCase('de-CH'));}
-function render(){const q=search.value.trim().toLocaleLowerCase('de-CH');const shown=games.filter(g=>g.title.toLocaleLowerCase('de-CH').includes(q));list.replaceChildren();for(const g of shown){const li=document.createElement('li'),a=document.createElement('a'),name=document.createElement('span'),play=document.createElement('span');a.href=g.url;name.textContent=g.title;play.textContent='Spielen →';a.append(name,play);li.append(a);list.append(li);}status.textContent=shown.length?`${shown.length} ${shown.length===1?'Spiel':'Spiele'}`:q?'Keine passenden Spiele gefunden.':'Keine Spiele gefunden.';}
+function render(){const q=search.value.trim().toLocaleLowerCase('de-CH');const shown=games.filter(g=>g.title.toLocaleLowerCase('de-CH').includes(q));list.replaceChildren();for(const g of shown){const li=document.createElement('li'),a=document.createElement('a'),name=document.createElement('span'),play=document.createElement('span');a.href=g.url;name.textContent=g.title;play.textContent='Lernziele →';a.append(name,play);li.append(a);list.append(li);}status.textContent=shown.length?`${shown.length} ${shown.length===1?'Spiel':'Spiele'}`:q?'Keine passenden Spiele gefunden.':'Keine Spiele gefunden.';}
 async function load(){retry.hidden=true;status.textContent='Spiele werden geladen …';try{const res=await fetch(api);if(!res.ok)throw new Error(`GitHub: ${res.status}`);const entries=await res.json();if(!Array.isArray(entries))throw new Error('Ungültige Antwort');games=entries.filter(e=>e.type==='dir'&&!e.name.startsWith('.')||e.type==='file'&&/\.html?$/i.test(e.name)&&!/^index\.html?$/i.test(e.name)).map(e=>({title:title(e.name),url:base+e.path.split('/').map(encodeURIComponent).join('/')+(e.type==='dir'?'/':'')})).sort((a,b)=>a.title.localeCompare(b.title,'de-CH',{numeric:true}));render();}catch(e){status.textContent='Die Spiele konnten nicht geladen werden. Prüfe, ob das Repository öffentlich ist, oder versuche es später erneut.';retry.hidden=false;}}
 search.addEventListener('input',render);retry.addEventListener('click',load);load();
 </script></body></html>
